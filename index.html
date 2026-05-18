@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zend PHP Certified Engineer Mock Exam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Code+Pro:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Local mock exam</p>
+          <h1>Zend PHP Certified Engineer Mock Exam</h1>
+          <p class="hero-text">
+            A local simulator inspired by the historical Zend PHP certification
+            format, with 75 questions, a time limit, and a pass/fail result.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-stat">
+            <span class="stat-label">Questions per attempt</span>
+            <strong id="meta-total-questions">75</strong>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-label">Time</span>
+            <strong id="meta-duration">90 min</strong>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-label">Simulated passing score</span>
+            <strong id="meta-passing-score">70%</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel intro-panel" id="intro-panel">
+          <h2>Before you start</h2>
+          <p>
+            Each attempt draws 75 different questions from
+            <code>questions.json</code> while keeping a topic-balanced
+            distribution. The answer choices are shuffled too.
+          </p>
+          <ul class="checklist">
+            <li>Simple HTML, CSS, and vanilla JavaScript setup</li>
+            <li>Single-answer and selected multi-answer questions</li>
+            <li>Final score with pass/fail status</li>
+            <li>Multiple attempts with a different exam each time</li>
+          </ul>
+          <div class="actions">
+            <button class="btn btn-primary" id="start-exam">Start exam</button>
+          </div>
+          <p class="note">
+            Note: the historical certification used mixed question formats.
+            This local version includes single-answer and multi-answer items.
+          </p>
+        </section>
+
+        <section class="panel exam-panel hidden" id="exam-panel">
+          <div class="exam-topbar">
+            <div>
+              <p class="eyebrow">Current attempt</p>
+              <h2 id="exam-status-title">Question 1 of 75</h2>
+            </div>
+            <div class="timer-wrap">
+              <span>Time remaining</span>
+              <strong id="timer">90:00</strong>
+            </div>
+          </div>
+
+          <div class="progress-strip">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span id="progress-label">0 answered</span>
+          </div>
+
+          <article class="question-card">
+            <div class="question-meta">
+              <span class="topic-pill" id="question-topic">PHP Basics</span>
+              <span id="question-difficulty">Intermediate</span>
+            </div>
+            <p class="question-type" id="question-type">Choose one answer</p>
+            <h3 id="question-title"></h3>
+            <pre class="code-block hidden" id="question-code"></pre>
+            <div class="options" id="question-options"></div>
+          </article>
+
+          <div class="exam-actions">
+            <button class="btn btn-secondary" id="prev-question">Previous</button>
+            <button class="btn btn-secondary" id="next-question">Next</button>
+            <button class="btn btn-danger" id="finish-exam">Finish exam</button>
+          </div>
+        </section>
+
+        <aside class="panel sidebar hidden" id="sidebar">
+          <h2>Navigation</h2>
+          <p class="sidebar-text">
+            Click any number to jump to that question.
+          </p>
+          <div class="question-grid" id="question-grid"></div>
+          <div class="legend">
+            <span><i class="legend-chip current"></i>Current</span>
+            <span><i class="legend-chip answered"></i>Answered</span>
+            <span><i class="legend-chip pending"></i>Pending</span>
+          </div>
+        </aside>
+
+        <section class="panel result-panel hidden" id="result-panel">
+          <p class="eyebrow">Result</p>
+          <h2 id="result-title">Passed</h2>
+          <div class="result-score">
+            <strong id="result-score">0%</strong>
+            <span id="result-summary">0 of 75 correct</span>
+          </div>
+          <div class="result-details">
+            <div>
+              <span class="stat-label">Correct</span>
+              <strong id="result-correct">0</strong>
+            </div>
+            <div>
+              <span class="stat-label">Wrong</span>
+              <strong id="result-wrong">0</strong>
+            </div>
+            <div>
+              <span class="stat-label">Threshold</span>
+              <strong id="result-threshold">70%</strong>
+            </div>
+          </div>
+          <div class="review-box" id="review-box"></div>
+          <div class="actions">
+            <button class="btn btn-primary" id="restart-exam">New attempt</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
